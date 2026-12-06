@@ -27,7 +27,9 @@
               src="assets/flags/{{game.language}}-flag.png" alt="flag">
             <div class="games-card__info games-card__info-scroll">
               <div class="games-card__info-title">
-                <p class="games-card__name" [innerHTML]="game.name | highlightText:searchQuery()"></p>
+                <p (click)="goToDetails(game)" (keydown.enter)="goToDetails(game)"
+                  (keydown.space)="$event.preventDefault(); goToDetails(game)" tabindex="0" role="button"
+                  class="games-card__name" [innerHTML]="game.name | highlightText:searchQuery()"></p>
                 @if (game.year) {
                   <span class="games-card__year"
                     [innerHTML]="('(' + game.year.toString() + ')') | highlightText:searchQuery()"></span>

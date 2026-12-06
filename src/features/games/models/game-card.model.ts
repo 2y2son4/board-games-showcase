@@ -3,6 +3,7 @@ import { SupportedLanguage } from '../../../shared/models';
 export type GameSize = 'xs' | 's' | 'm' | 'l';
 
 export interface GameCard {
+  id: string;
   name: string;
   editor: string;
   year: number;

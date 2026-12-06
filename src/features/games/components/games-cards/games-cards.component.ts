@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { Router } from '@angular/router';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -35,6 +36,7 @@ import { GameCard } from '../../models';
 })
 export class GamesCardsComponent {
   readonly commonFunctions = inject(CommonFunctionsService);
+  readonly #router = inject(Router);
   readonly #destroyRef = inject(DestroyRef);
 
   #intersectionObserver?: IntersectionObserver;
@@ -122,5 +124,13 @@ export class GamesCardsComponent {
 
     const hours = minutes / 60;
     return hours === 1 ? '1 h' : `${hours} h`;
+  }
+
+  goToDetails(game: GameCard): void {
+    this.#router.navigate(['/details'], {
+      queryParams: {
+        id: game.id
+      }
+    });
   }
 }
