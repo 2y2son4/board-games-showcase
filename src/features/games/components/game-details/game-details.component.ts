@@ -22,13 +22,8 @@ export class GameDetailsComponent {
   readonly game = computed(() => this.#routeData()['game'] as GameCard);
 
   goBack(): void {
-    this.#route.queryParamMap.subscribe((params) => {
-      const previousUrl = params.get('previousUrl');
-      if (previousUrl) {
-        window.history.back();
-      } else {
+    this.#route.queryParamMap.subscribe(() => {
         window.location.href = '/games';
-      }
     });
   }
 }

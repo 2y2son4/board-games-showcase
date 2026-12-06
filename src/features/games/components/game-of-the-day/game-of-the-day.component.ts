@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
@@ -35,8 +36,9 @@ import { HttpService } from '../../../../core/services/http/http.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GameOfTheDayComponent implements OnInit {
-  readonly #dialogRef = inject(MatDialogRef<GameOfTheDayComponent>);
   readonly #httpService = inject(HttpService);
+  readonly #router = inject(Router);
+  readonly #dialogRef = inject(MatDialogRef<GameOfTheDayComponent>);
   readonly commonFunctions = inject(CommonFunctionsService);
 
   readonly gamesImageBase: string;
@@ -108,6 +110,15 @@ export class GameOfTheDayComponent implements OnInit {
 
     const hours = minutes / 60;
     return hours === 1 ? '1 h' : `${hours} h`;
+  }
+
+  goToDetails(game: GameCard): void {
+    this.#dialogRef.close();
+    this.#router.navigate(['/details'], {
+      queryParams: {
+        id: game.id,
+      },
+    });
   }
 
   close(): void {

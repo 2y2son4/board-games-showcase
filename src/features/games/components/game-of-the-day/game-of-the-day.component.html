@@ -27,7 +27,8 @@
 
     @if (selectedGame(); as game) {
       <article class="gotd__card-container">
-        <div class="gotd__info-title">
+        <div class="gotd__info-title" role="button" tabindex="0" (click)="goToDetails(game)"
+          (keydown.enter)="goToDetails(game)" (keydown.space)="goToDetails(game)">
           @if (game.language !== 'x'){
             <img class="gotd__flag" src="assets/flags/{{ game.language }}-flag.png" alt="{{ game.language }} language flag">
           }
