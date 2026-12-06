@@ -3,7 +3,6 @@ import {
   Component,
   computed,
   inject,
-  OnInit,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -16,13 +15,20 @@ import { GameCard } from '../../models';
   styleUrl: './game-details.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class GameDetailsComponent implements OnInit {
+export class GameDetailsComponent {
   readonly #route = inject(ActivatedRoute);
 
   readonly #routeData = toSignal(this.#route.data, { requireSync: true });
   readonly game = computed(() => this.#routeData()['game'] as GameCard);
 
-  ngOnInit(): void {
-    console.log('routeData:', this.#routeData());
+  goBack(): void {
+    this.#route.queryParamMap.subscribe((params) => {
+      const previousUrl = params.get('previousUrl');
+      if (previousUrl) {
+        window.history.back();
+      } else {
+        window.location.href = '/games';
+      }
+    });
   }
 }

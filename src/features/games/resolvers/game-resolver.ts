@@ -2,21 +2,26 @@ import { ResolveFn } from '@angular/router';
 import { inject } from '@angular/core';
 import { GameCard } from '../models';
 import { GamesStoreService } from '../../../core/services/details/games-store.service';
-import { of } from 'rxjs';
+import { map, of } from 'rxjs';
+import { HttpService } from '../../../core/services/http/http.service';
 
 export const gameResolver: ResolveFn<GameCard> = (route) => {
-  // const store = inject(GamesStoreService);
-  // const id = route.queryParamMap.get('id')!;
-  // return store.getGameById(id);
+  const store = inject(GamesStoreService);
+  const http = inject(HttpService);
+  const id = route.queryParamMap.get('id')!;
 
-    const store = inject(GamesStoreService);
-    const id = route.queryParamMap.get('id')!;
-
-    console.log('Resolver - id:', id);
-    console.log('Resolver - store length:', store.games().length);
-
+  if (store.games().length > 0) {
     const game = store.games().find((g) => g.id === id);
-    console.log('Resolver - found:', game);
+    if (game) return of(game);
+  }
 
-    return of(game!);
+  return http.getGames().pipe(
+    map((response) => {
+      const games = response.games;
+      store.set(games);
+      const game = games.find((g) => g.id === id);
+      if (!game) throw new Error(`Game not found: ${id}`);
+      return game;
+    }),
+  );
 };
