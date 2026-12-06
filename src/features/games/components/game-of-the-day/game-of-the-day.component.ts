@@ -32,7 +32,7 @@ import { HttpService } from '../../../../core/services/http/http.service';
     NgOptimizedImage,
   ],
   templateUrl: './game-of-the-day.component.html',
-  styleUrl: './game-of-the-day.component.scss',
+  styleUrl: '../../../../core/styles/game-details.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GameOfTheDayComponent implements OnInit {
