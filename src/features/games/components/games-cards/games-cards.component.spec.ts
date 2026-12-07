@@ -5,6 +5,7 @@ import { GamesCardsComponent } from './games-cards.component';
 import { GameCard } from '../../models';
 
 const playedGame: GameCard = {
+  id: 'played-game',
   name: 'Played Game',
   editor: 'Editor 1',
   year: 2021,

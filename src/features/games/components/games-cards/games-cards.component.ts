@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { Router } from '@angular/router';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -18,6 +19,7 @@ import { MatChipsModule, MatChipListboxChange } from '@angular/material/chips';
 import { CommonFunctionsService } from '../../../../core/functions/common/common-functions.service';
 import { HighlightTextPipe } from '../../../../shared/pipes/highlight-text/highlight-text.pipe';
 import { GameCard } from '../../models';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-games-cards',
@@ -27,14 +29,19 @@ import { GameCard } from '../../models';
     MatButtonModule,
     MatCardModule,
     MatChipsModule,
+    MatIconModule,
     NgOptimizedImage,
   ],
   templateUrl: './games-cards.component.html',
-  styleUrl: './games-cards.component.scss',
+  styleUrls: [
+    './games-cards.component.scss',
+    '../../../../core/styles/game-details.scss'
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GamesCardsComponent {
   readonly commonFunctions = inject(CommonFunctionsService);
+  readonly #router = inject(Router);
   readonly #destroyRef = inject(DestroyRef);
 
   #intersectionObserver?: IntersectionObserver;
@@ -122,5 +129,13 @@ export class GamesCardsComponent {
 
     const hours = minutes / 60;
     return hours === 1 ? '1 h' : `${hours} h`;
+  }
+
+  goToDetails(game: GameCard): void {
+    this.#router.navigate(['/details'], {
+      queryParams: {
+        id: game.id
+      }
+    });
   }
 }

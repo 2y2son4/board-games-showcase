@@ -6,6 +6,7 @@ import { GameCard } from '../../../features/games/models';
 describe('GameCardSortingService', () => {
   let service: FilterFunctionsService;
   const game1: GameCard = {
+    id: 'game-1',
     name: 'Game 1',
     year: 2021,
     editor: 'Editor 1',
@@ -22,6 +23,7 @@ describe('GameCardSortingService', () => {
     size: 's',
   };
   const game2: GameCard = {
+    id: 'game-2',
     name: 'Game 2',
     year: 2022,
     editor: 'Editor 2',
@@ -38,6 +40,7 @@ describe('GameCardSortingService', () => {
     size: 'm',
   };
   const game3: GameCard = {
+    id: 'game-3',
     name: 'Another thing',
     year: 2023,
     editor: 'Editor 1',
@@ -54,6 +57,7 @@ describe('GameCardSortingService', () => {
     size: 's',
   };
   const game4: GameCard = {
+    id: 'game-4',
     name: 'Another thing 2 ',
     year: 2023,
     editor: 'Editor 1',
@@ -70,6 +74,7 @@ describe('GameCardSortingService', () => {
     size: 's',
   };
   const game5: GameCard = {
+    id: 'game-5',
     name: 'Another thing 3',
     year: 2023,
     editor: 'Editor 1',
