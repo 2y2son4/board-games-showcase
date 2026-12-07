@@ -29,6 +29,12 @@ p {
   @media screen and (max-width: 767px) {
     display: none;
   }
+
+  &-vertical {
+    border: 1px solid;
+    height: 100%;
+    margin: -8px 8px;
+  }
 }
 
 a,

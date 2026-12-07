@@ -19,6 +19,7 @@ import { MatChipsModule, MatChipListboxChange } from '@angular/material/chips';
 import { CommonFunctionsService } from '../../../../core/functions/common/common-functions.service';
 import { HighlightTextPipe } from '../../../../shared/pipes/highlight-text/highlight-text.pipe';
 import { GameCard } from '../../models';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-games-cards',
@@ -28,10 +29,14 @@ import { GameCard } from '../../models';
     MatButtonModule,
     MatCardModule,
     MatChipsModule,
+    MatIconModule,
     NgOptimizedImage,
   ],
   templateUrl: './games-cards.component.html',
-  styleUrl: './games-cards.component.scss',
+  styleUrls: [
+    './games-cards.component.scss',
+    '../../../../core/styles/game-details.scss'
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GamesCardsComponent {
