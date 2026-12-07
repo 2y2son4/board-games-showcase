@@ -30,7 +30,8 @@
         <div class="gotd__info-title" role="button" tabindex="0" (click)="goToDetails(game)"
           (keydown.enter)="goToDetails(game)" (keydown.space)="goToDetails(game)">
           @if (game.language !== 'x'){
-            <img class="gotd__flag" src="assets/flags/{{ game.language }}-flag.png" alt="{{ game.language }} language flag">
+            <img class="gotd__flag" src="assets/flags/{{ game.language }}-flag.png"
+              alt="{{ game.language }} language flag">
           }
           <h2 class="gotd__name">
             {{ game.name }}
@@ -74,12 +75,23 @@
                       <mat-chip [value]="type">{{ type }}</mat-chip>
                     }
                   </mat-chip-set>
-                  @if (game.size) {
-                    <div class="gotd__line"></div>
-                    <mat-chip-set>
-                      <mat-chip [value]="game.size">{{ game.size.toUpperCase() }}</mat-chip>
-                    </mat-chip-set>
-                  }
+                  <div class="gotd__line"></div>
+                  <div class="goto-container">
+                    @if (game.size) {
+                      <div class="games-card__info-down-container">
+                        <p class="games-card__rate-title">Size:</p>
+                        <mat-chip-set>
+                          <mat-chip [value]="game.size">{{ game.size.toUpperCase() }}</mat-chip>
+                        </mat-chip-set>
+                      </div>
+                      <div class="line-vertical"></div>
+                    }
+                    <button mat-flat-button class="goto-button" color="primary" aria-label="Go to GAMES"
+                      (click)="close()">
+                      <span class="goto-text">Go to Games</span>
+                    </button>
+                  </div>
+                  <div class="gotd__line"></div>
                 </div>
                 <div class="gotd__info-down">
                   @if (game.rate) {
@@ -116,7 +128,8 @@
         </div>
       </article>
     } @else if (searchPerformed()) {
-      <p class="gotd__no-results" role="status" aria-live="polite">No game with those characteristics. Select type and/or number of players</p>
+      <p class="gotd__no-results" role="status" aria-live="polite">No game with those characteristics. Select type
+        and/or number of players</p>
     } @else {
       <p class="gotd__welcome">Select your favorite type and/or number of players, then click "Show game" to discover
         your next favorite!</p>
