@@ -8,7 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { catchError, throwError } from 'rxjs';
 import { GameDetailsComponent } from '../game-details/game-details.component';
-import { GameDetails } from '../../../../shared/models';
+import { GameDetailsModel } from '../../../../shared/models';
 import type {
   BggAttributes,
   BggGame,
@@ -37,7 +37,7 @@ export class BggSearchComponent {
   searchTerm = '';
   results: BggResults | null = null;
   selectedGameId: string | null = null;
-  selectedGameDetails: GameDetails | null = null;
+  selectedGameDetails: GameDetailsModel | null = null;
   showDetails!: boolean;
   isLoading!: boolean;
   noResults!: boolean;

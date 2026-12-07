@@ -1,4 +1,5 @@
-export interface GameDetails {
+export interface GameDetailsModel {
+  id: string;
   name: string | string[];
   yearpublished: string;
   minplayers: string;
