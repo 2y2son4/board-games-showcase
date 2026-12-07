@@ -4,7 +4,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 import { NgOptimizedImage } from '@angular/common';
@@ -26,6 +26,7 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class GameDetailsComponent {
   readonly #route = inject(ActivatedRoute);
+  readonly #router = inject(Router);
   readonly #httpService = inject(HttpService);
   readonly commonFunctions = inject(CommonFunctionsService);
 
@@ -39,9 +40,7 @@ export class GameDetailsComponent {
   }
 
   goBack(): void {
-    this.#route.queryParamMap.subscribe(() => {
-      window.location.href = '/games';
-    });
+    void this.#router.navigate(['/games']);
   }
 
   formatDuration(minutes: number): string {
