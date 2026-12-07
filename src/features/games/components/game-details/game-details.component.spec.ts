@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
 
 import { CommonFunctionsService } from '../../../../core/functions/common/common-functions.service';
@@ -28,8 +28,11 @@ const game: GameCard = {
 describe('GameDetailsComponent', () => {
   let component: GameDetailsComponent;
   let fixture: ComponentFixture<GameDetailsComponent>;
+  let router: { navigate: jest.Mock };
 
   beforeEach(async () => {
+    router = { navigate: jest.fn() };
+
     await TestBed.configureTestingModule({
       imports: [GameDetailsComponent],
       providers: [
@@ -37,9 +40,9 @@ describe('GameDetailsComponent', () => {
           provide: ActivatedRoute,
           useValue: {
             data: of({ game }),
-            queryParamMap: of({}),
           },
         },
+        { provide: Router, useValue: router },
         {
           provide: HttpService,
           useValue: { gamesImageBase: 'assets/games' },
@@ -77,5 +80,11 @@ describe('GameDetailsComponent', () => {
     expect(component.formatDuration(30)).toBe('30 min');
     expect(component.formatDuration(60)).toBe('1 h');
     expect(component.formatDuration(120)).toBe('2 h');
+  });
+
+  it('should navigate to the games route', () => {
+    component.goBack();
+
+    expect(router.navigate).toHaveBeenCalledWith(['/games']);
   });
 });
