@@ -17,6 +17,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { Subject, debounceTime, takeUntil } from 'rxjs';
 
+import { GamesStoreService } from '../../../../core/services/details/games-store.service';
 import { FilterFunctionsService } from '../../../../core/functions/filter/filter-functions.service';
 import { CommonFunctionsService } from '../../../../core/functions/common/common-functions.service';
 import { HttpService } from '../../../../core/services/http/http.service';
@@ -51,6 +52,7 @@ export class GamesComponent implements OnInit {
   readonly #httpDataService = inject(HttpService);
   readonly #exportService = inject(ExportService);
   readonly #dialog = inject(MatDialog);
+  readonly #store = inject(GamesStoreService);
 
   topPage = viewChild<ElementRef>('topPage');
   filtersRegion = viewChild<ElementRef<HTMLElement>>('filtersRegion');
@@ -216,7 +218,8 @@ export class GamesComponent implements OnInit {
       return;
     }
 
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)')
+      .matches
       ? 'auto'
       : 'smooth';
     region.scrollIntoView({ behavior, block: 'start' });
@@ -265,6 +268,7 @@ export class GamesComponent implements OnInit {
 
         this.gamesList = sortedGames;
         this.filteredGames.set(sortedGames);
+        this.#store.set(sortedGames);
         this.#resetVisibleGames();
 
         this.allTypes = this.commonFunctions.extractUniqueValues(

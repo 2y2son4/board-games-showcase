@@ -1,5 +1,5 @@
-@use "../../core/styles/variables" as variables;
-@use "../../core/styles/scrollbar.scss";
+@use "./variables" as variables;
+@use "./scrollbar.scss";
 
 ul,
 ol,
@@ -28,6 +28,12 @@ p {
 
   @media screen and (max-width: 767px) {
     display: none;
+  }
+
+  &-vertical {
+    border: 1px solid;
+    height: 100%;
+    margin: 0 8px;
   }
 }
 

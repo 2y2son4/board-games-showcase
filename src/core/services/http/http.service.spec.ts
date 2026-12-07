@@ -35,6 +35,7 @@ describe('HttpService', () => {
     const dummyGames: { games: GameCard[] } = {
       games: [
         {
+          id: 'game-1',
           name: 'Game 1',
           editor: 'Editor 1',
           year: 2020,

@@ -10,6 +10,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { GameOfTheDayComponent } from '../game-of-the-day/game-of-the-day.component';
 
 const game1: GameCard = {
+  id: 'game-1',
   name: 'Game 1',
   editor: 'Editor 1',
   year: 2021,
@@ -27,6 +28,7 @@ const game1: GameCard = {
 };
 
 const game2: GameCard = {
+  id: 'game-2',
   name: 'Game 2',
   editor: 'Editor 2',
   year: 2022,
@@ -44,6 +46,7 @@ const game2: GameCard = {
 };
 
 const game3: GameCard = {
+  id: 'game-3',
   name: 'Another thing',
   editor: 'Editor 1',
   year: 2023,
