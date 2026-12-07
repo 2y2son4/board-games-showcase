@@ -9,7 +9,7 @@ import { HttpClient } from '@angular/common/http';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 
-import { GameDetails } from '../../../../shared/models';
+import { GameDetailsModel } from '../../../../shared/models';
 import { MatChipsModule } from '@angular/material/chips';
 import type {
   XmlAttributes,
@@ -25,7 +25,7 @@ import type {
 })
 export class GameDetailsComponent implements OnChanges {
   @Input() objectid: string | null = null;
-  @Input() gameDetails: GameDetails | null = null;
+  @Input() gameDetails: GameDetailsModel | null = null;
   readonly #http = inject(HttpClient);
 
   ngOnChanges(changes: SimpleChanges) {
@@ -54,10 +54,11 @@ export class GameDetailsComponent implements OnChanges {
       });
   }
 
-  cleanGameDetails(details: XmlNodeValue | undefined): GameDetails {
+  cleanGameDetails(details: XmlNodeValue | undefined): GameDetailsModel {
     const game = this.#asObject(details);
 
     const cleanedGame = {
+      id: crypto.randomUUID(),
       name: this.#extractNames(game['name'] as XmlNodeValue),
       yearpublished: this.#extractTextValue(
         game['yearpublished'] as XmlNodeValue,

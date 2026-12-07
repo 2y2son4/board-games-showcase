@@ -1,4 +1,7 @@
 <div class="games-filters games-filters__container" [formGroup]="filterForm()">
+  <button type="button" mat-raised-button color="primary" (click)="resetClicked.emit()">
+    Reset
+  </button>
   <mat-form-field style="height: 70px; margin-top: 18px;">
     <mat-label>Search</mat-label>
     <input matInput placeholder="Search by name, year, type..." formControlName="searchQuery">
@@ -69,8 +72,4 @@
       Unplayed
     </button>
   }
-
-  <button type="button" mat-raised-button color="primary" (click)="resetClicked.emit()">
-    Reset
-  </button>
 </div>

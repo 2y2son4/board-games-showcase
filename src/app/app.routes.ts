@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { gameResolver } from '../features/games/resolvers/game-resolver';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'games' },
@@ -25,6 +26,16 @@ export const routes: Routes = [
       import('../features/bgg-search/components/bgg-search/bgg-search.component').then(
         (m) => m.BggSearchComponent,
       ),
+  },
+  {
+    path: 'details',
+    title: 'Game Details',
+    loadComponent: () =>
+      import('../features/games/components/game-details/game-details.component').then(
+        (m) => m.GameDetailsComponent,
+      ),
+    resolve: { game: gameResolver },
+    runGuardsAndResolvers: 'paramsOrQueryParamsChange',
   },
   { path: '**', title: 'Games', redirectTo: 'games' },
 ];
