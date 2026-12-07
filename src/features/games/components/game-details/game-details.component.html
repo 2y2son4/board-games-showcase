@@ -11,11 +11,6 @@
             {{ game.name }}
             <span>({{ game.year }})</span>
           </h2>
-          <button mat-icon-button color="primary" aria-label="Go to GAMES" (click)="goBack()">
-            <mat-icon>
-              <span class="material-symbols-outlined">arrow_left</span>
-            </mat-icon>
-          </button>
         </div>
         <div class="gotd__cards">
           <div class="gotd__card-left">
@@ -54,12 +49,23 @@
                       <mat-chip [value]="type">{{ type }}</mat-chip>
                     }
                   </mat-chip-set>
-                  @if (game.size) {
-                    <div class="gotd__line"></div>
-                    <mat-chip-set>
-                      <mat-chip [value]="game.size">{{ game.size.toUpperCase() }}</mat-chip>
-                    </mat-chip-set>
-                  }
+                  <div class="gotd__line"></div>
+                  <div class="goto-container">
+                    @if (game.size) {
+                      <div class="games-card__info-down-container">
+                        <p class="games-card__rate-title">Size:</p>
+                        <mat-chip-set>
+                          <mat-chip [value]="game.size">{{ game.size.toUpperCase() }}</mat-chip>
+                        </mat-chip-set>
+                      </div>
+                      <div class="line-vertical"></div>
+                    }
+                    <button mat-flat-button class="goto-button" color="primary" aria-label="Go to GAMES"
+                      (click)="goBack()">
+                      <span class="goto-text">Go to Games</span>
+                    </button>
+                  </div>
+                  <div class="gotd__line"></div>
                 </div>
                 <div class="gotd__info-down">
                   @if (game.rate) {
