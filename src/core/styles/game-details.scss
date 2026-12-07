@@ -1,4 +1,4 @@
-@use "../../../../core/styles/variables" as variables;
+@use "./variables" as variables;
 
 .gotd {
   color: variables.$white;
@@ -50,6 +50,7 @@
     color: variables.$white;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     position: relative;
     text-align: center;
     border-top: 4px solid variables.$highlight-color;
@@ -197,6 +198,39 @@
     width: 400px;
     height: 80px;
   }
+}
+
+.goto {
+  &-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  &-button {
+    height: 24px;
+    display: flex;
+    align-items: center;
+  }
+
+  &-text {
+    font-size: 14px;
+    margin-left: 4px;
+    color: variables.$white;
+  }
+}
+
+.line-vertical {
+  border: 1px solid;
+  height: 64px;
+  margin: 0 8px;
 }
 
 p {

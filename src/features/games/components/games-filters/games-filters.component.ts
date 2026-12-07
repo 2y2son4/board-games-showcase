@@ -29,7 +29,7 @@ import { GamesFilterForm } from '../games/games-filter-form.model';
   templateUrl: './games-filters.component.html',
   styleUrls: [
     './games-filters.component.scss',
-    '../../../../shared/styles/common-styles.scss',
+    '../../../../core/styles/common-styles.scss',
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
