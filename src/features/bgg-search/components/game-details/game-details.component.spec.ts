@@ -64,6 +64,7 @@ describe('GameDetailsComponent', () => {
       boardgames: { boardgame: { name: { '#text': 'foo' } } },
     });
     jest.spyOn(component, 'cleanGameDetails').mockReturnValue({
+      id: '123',
       name: 'foo',
       yearpublished: '2020',
       minplayers: '1',
@@ -78,6 +79,7 @@ describe('GameDetailsComponent', () => {
     });
     component.fetchGameDetails('123');
     expect(component.gameDetails).toEqual({
+      id: '123',
       name: 'foo',
       yearpublished: '2020',
       minplayers: '1',
