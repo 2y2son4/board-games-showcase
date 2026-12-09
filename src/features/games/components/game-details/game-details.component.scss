@@ -1,0 +1,48 @@
+@use "../../../../core/styles/variables.scss" as variables;
+
+.gotd {
+  // ── Left ──
+  &__card-left {
+    @media (max-width: 608px) {
+      height: 100%;
+      margin-bottom: 12px;
+    }
+  }
+
+  // ── Right ──
+  &__card-right {
+    @media (max-width: 608px) {
+      border-left: none;
+    }
+  }
+
+  &__card-container {
+    @media (max-width: 608px) {
+      width: min-content;
+    }
+  }
+}
+
+.goto {
+  &-container {
+    @media (max-width: 608px) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &-button {
+    @media (max-width: 608px) {
+      height: 24px;
+    }
+  }
+}
+
+.separator {
+  @media (max-width: 608px) {
+    display: block;
+    border-left: 1px solid;
+    height: 64px;
+    margin: 0 8px;
+  }
+}

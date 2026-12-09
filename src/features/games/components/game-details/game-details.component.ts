@@ -21,7 +21,10 @@ import { MatIconModule } from '@angular/material/icon';
   selector: 'app-game-details',
   imports: [MatButtonModule, MatChipsModule, MatIconModule, NgOptimizedImage],
   templateUrl: './game-details.component.html',
-  styleUrl: '../../../../core/styles/game-details.scss',
+  styleUrls: [
+    '../../../../core/styles/game-details.scss',
+    './game-details.component.scss'
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GameDetailsComponent {
