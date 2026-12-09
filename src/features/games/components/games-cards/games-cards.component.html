@@ -56,7 +56,7 @@
 
               <mat-chip-listbox multiple [value]="selectedChipTypes()" (change)="onTypeSelectionChange($event)">
                 @for (type of game.types; let i = $index; track i) {
-                  <mat-chip-option [value]="type">{{type}}</mat-chip-option>
+                  <mat-chip-option [value]="type"><span class="type">{{type}}</span></mat-chip-option>
                 }
               </mat-chip-listbox>
 
@@ -70,7 +70,7 @@
                       <mat-chip-option [value]="game.size">{{game.size.toUpperCase()}}</mat-chip-option>
                     </mat-chip-listbox>
                   </div>
-                  <div class="line-vertical"></div>
+                  <div class="separator"></div>
                 }
                 <button mat-flat-button color="primary" size="x-small" class="goto-button" aria-label="Go to DETAILS"
                   (click)="goToDetails(game)">
@@ -102,7 +102,7 @@
 
                 @if (game.bggReference) {
                   <div class="games-card__info-down-container">
-                    <p class="games-card__rate-title">BGG page:</p>
+                    <p class="games-card__rate-title">BGG <span>page</span>:</p>
                     <a href="https://boardgamegeek.com/boardgame/{{game.bggReference}}" target="_blank"
                       rel="noopener noreferrer"
                       [attr.aria-label]="'Open BoardGameGeek page for ' + game.name + ' (opens in a new tab)'">

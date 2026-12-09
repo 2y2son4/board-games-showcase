@@ -84,7 +84,7 @@
                           <mat-chip [value]="game.size">{{ game.size.toUpperCase() }}</mat-chip>
                         </mat-chip-set>
                       </div>
-                      <div class="line-vertical"></div>
+                      <div class="separator"></div>
                     }
                     <button mat-flat-button class="goto-button" color="primary" aria-label="Go to GAMES"
                       (click)="close()">
@@ -113,7 +113,7 @@
                   }
                   @if (game.bggReference) {
                     <div class="gotd__info-down-item">
-                      <p class="gotd__rate-title">BGG page:</p>
+                      <p class="gotd__rate-title">BGG <span>page</span>:</p>
                       <a href="https://boardgamegeek.com/boardgame/{{ game.bggReference }}" target="_blank"
                         rel="noopener noreferrer"
                         [attr.aria-label]="'Open BoardGameGeek page for ' + game.name + ' (opens in a new tab)'">

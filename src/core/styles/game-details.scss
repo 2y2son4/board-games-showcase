@@ -39,14 +39,17 @@
 
   &__cards {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
+
+    @media (max-width: 768px) {
+      flex-wrap: wrap;
+    }
   }
 
   // ── Left ──
   &__card-left {
     width: 300px;
-    height: 300px;
+    height: fit-content;
     color: variables.$white;
     display: flex;
     flex-direction: column;
@@ -54,6 +57,7 @@
     position: relative;
     text-align: center;
     border-top: 4px solid variables.$highlight-color;
+    margin-bottom: 12px;
   }
 
   &__card-title {
@@ -81,7 +85,7 @@
   // ── Right ──
   &__card-right {
     width: 300px;
-    min-height: 300px;
+    min-height: fit-content;
     color: variables.$white;
     display: flex;
     flex-direction: column;
@@ -198,16 +202,24 @@
     width: 400px;
     height: 80px;
   }
+
+  &__rate-title {
+    @media (max-width: 768px) {
+      > span {
+        display: none;
+      }
+    }
+  }
 }
 
 .goto {
   &-container {
     display: flex;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-evenly;
     width: 100%;
 
-    @media (max-width: 768px) {
+    @media (max-width: 608px) {
       flex-direction: column;
       align-items: flex-start;
       gap: 16px;
@@ -215,7 +227,6 @@
   }
 
   &-button {
-    height: 24px;
     display: flex;
     align-items: center;
   }
@@ -227,10 +238,14 @@
   }
 }
 
-.line-vertical {
-  border: 1px solid;
+.separator {
+  border-left: 1px solid;
   height: 64px;
   margin: 0 8px;
+
+  @media (max-width: 608px) {
+    display: none;
+  }
 }
 
 p {
